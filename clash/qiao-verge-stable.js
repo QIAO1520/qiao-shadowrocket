@@ -853,6 +853,16 @@ function main(config) {
   (config.proxies||[]).forEach(checkDialer);
   Object.keys(config['proxy-providers']||{}).forEach(k=>checkDialer(config['proxy-providers'][k]));
   const oldGroups = (config['proxy-groups']||[]).map(g=>g.name).filter(n=>available.indexOf(n)<0);
+  // Remap the airport DNS selector to the generated proxy group.
+  const remapDns = value => {
+    if (typeof value === 'string') return value.replace(/#节点选择(?=$|&)/g, '#PROXY');
+    if (Array.isArray(value)) return value.map(remapDns);
+    if (value && typeof value === 'object') {
+      const out = {}; Object.keys(value).forEach(k => { out[k] = remapDns(value[k]); }); return out;
+    }
+    return value;
+  };
+  if (config.dns) config.dns = remapDns(config.dns);
   const dnsText = JSON.stringify(config.dns||{});
   if(oldGroups.some(n=>dnsText.indexOf('#'+n)>=0))
     throw new Error('DNS 引用了旧策略组，请先将 DNS 策略引用调整为本脚本中的组名');
