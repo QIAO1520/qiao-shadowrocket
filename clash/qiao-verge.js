@@ -359,6 +359,15 @@ const QIAO = {
   ],
   "rules": [
     "RULE-SET,qiao-01,DIRECT",
+    "DOMAIN-SUFFIX,muse.ai,AI",
+    "DOMAIN-SUFFIX,meta.ai,AI",
+    "DOMAIN-SUFFIX,metaaivm.com,AI",
+    "DOMAIN-SUFFIX,metaaiusercontent.com,AI",
+    "DOMAIN-SUFFIX,ecto1usercontent.com,AI",
+    "DOMAIN,auth.meta.com,AI",
+    "DOMAIN,nest-static.fbcdn.net,AI",
+    "DOMAIN,genai-graph.facebook.com,AI",
+    "DOMAIN,meta-agents-apps.workers.dev,AI",
     "DOMAIN-SUFFIX,quark.cn,DIRECT",
     "DOMAIN-SUFFIX,quark.sm.cn,DIRECT",
     "DOMAIN-KEYWORD,quark,DIRECT",
@@ -384,14 +393,6 @@ const QIAO = {
     "DOMAIN-SUFFIX,adobestats.io,REJECT",
     "DOMAIN,lcs-cops.adobe.io,DIRECT",
     "DOMAIN-SUFFIX,adobe.io,REJECT",
-    "DOMAIN-SUFFIX,muse.ai,AI",
-    "DOMAIN-SUFFIX,meta.ai,AI",
-    "DOMAIN-SUFFIX,metaaivm.com,AI",
-    "DOMAIN-SUFFIX,metaaiusercontent.com,AI",
-    "DOMAIN-SUFFIX,ecto1usercontent.com,AI",
-    "DOMAIN,auth.meta.com,AI",
-    "DOMAIN,nest-static.fbcdn.net,AI",
-    "DOMAIN,genai-graph.facebook.com,AI",
     "DOMAIN-SUFFIX,openai.com,AI",
     "DOMAIN-SUFFIX,chatgpt.com,AI",
     "DOMAIN-SUFFIX,oaistatic.com,AI",
@@ -859,7 +860,12 @@ function main(config) {
     if (spec.type === 'url-test') { g.url=spec.opts.url; g.interval=600; g.tolerance=0; g.timeout=5000; g.lazy=true; }
     return g;
   });
-  groups.push({ name:'PROXY', type:'select', proxies:['🌟自动选择'].concat(names.filter(n=>!new RegExp(ignored).test(n))) });
+  const fallback = { name:'PROXY', type:'select', proxies:['🌟自动选择'].concat(names.filter(n=>!new RegExp(ignored).test(n))) };
+  if (uses.length) {
+    fallback.use = uses.slice();
+    fallback['exclude-filter'] = ignored;
+  }
+  groups.push(fallback);
   config['proxy-groups'] = groups;
   config['rule-providers'] = QIAO.providers;
   config.rules = QIAO.rules.slice();

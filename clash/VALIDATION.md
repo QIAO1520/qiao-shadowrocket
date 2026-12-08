@@ -26,3 +26,9 @@
 - 真实节点如通过 dialer-proxy 引用订阅旧组，需调整到新组；原节点名正则可能误分类，应在本机复核。无匹配静态节点时使用 REJECT；动态集尚未加载或无匹配时需要核对实际成员。
 
 官方依据：[扩展脚本入口](https://www.clashverge.dev/guide/script.html)、[Mihomo classical 规则集](https://wiki.metacubex.one/en/config/rule-providers/content/)、[路由](https://wiki.metacubex.one/config/rules/)、[代理组](https://wiki.metacubex.one/config/proxy-groups/)。
+
+## 2026-12-08：Meta Muse 同步及动态订阅兜底
+
+- `node clash/test-routing.js`：标准版和轻量版分别通过静态节点、动态 provider、混合三种输入。检查两端 Muse 优先级、域名边界、兜底保留、策略引用与循环。
+- Mihomo v1.19.33 Linux：标准版与轻量版各自的静态、动态合成配置通过 `-t`。以本地规则和合成动态节点启动两版，控制接口核实 Muse 规则及兜底节点；自动测速仍排在 PROXY 的首位，动态合成节点可单选，套餐提示不出现在兜底组。
+- 未使用真实节点，也未验证 Muse 登录、聊天或云端电脑在手机及 Windows 上的实际连通性。
