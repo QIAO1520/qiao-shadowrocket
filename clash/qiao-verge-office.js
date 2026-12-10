@@ -1,6 +1,7 @@
 // Office variant of qiao-verge-stable.js. Import as a per-profile FlClash Script override.
 // In Rules mode, unmatched traffic uses 公司兜底 (DIRECT first; switch to PROXY when needed).
-// Existing explicit PROXY and AI rules are unchanged. FlClash may remember your selection.
+// Dedicated service groups (including AI) are unchanged; generic PROXY lists follow 公司兜底.
+// FlClash may remember your selection. After changing it, reopen existing connections.
 const ENABLE_AD_BLOCKING = false;
 // Generated from JIOZZself.conf @ 637ffd6b6a3ddf68c4184d0a1dbc3cb92ed5459d
 // No subscription URLs or credentials. Paste into the subscription extension script.
@@ -433,11 +434,12 @@ const QIAO = {
     "RULE-SET,qiao-43,苹果推送",
     "RULE-SET,qiao-44,苹果服务",
     "RULE-SET,qiao-45,TIKTOK",
-    "RULE-SET,qiao-46,PROXY",
+    "DOMAIN-SUFFIX,figma.com,公司兜底",
+    "RULE-SET,qiao-46,公司兜底",
     "RULE-SET,qiao-47,DIRECT",
     "GEOIP,CN,DIRECT",
-    "RULE-SET,qiao-48,PROXY",
-    "RULE-SET,qiao-49,PROXY",
+    "RULE-SET,qiao-48,公司兜底",
+    "RULE-SET,qiao-49,公司兜底",
     "MATCH,公司兜底"
   ],
   "providers": {
